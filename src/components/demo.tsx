@@ -49,6 +49,8 @@ export default function HighlightDemo({ onConnect }: HighlightDemoProps) {
             type="button"
             onClick={onConnect}
             highlightColor="#000000"
+            autoPeekOnTouch
+            tapDelayMs={220}
             className="cursor-pointer text-[#00ff88]"
           >
             connect

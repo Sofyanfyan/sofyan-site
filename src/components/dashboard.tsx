@@ -8,10 +8,12 @@ import {
   ProfileCardContent,
   type SocialLink,
 } from '@/components/ui/animated-profile-card';
+import { ChessStatsPill } from '@/components/ui/chess-stats-pill';
 import { PortfolioLinkButton } from '@/components/ui/portfolio-link-button';
 
 // Ganti URL ini dengan link portofolio asli Anda
 const PORTFOLIO_URL = 'https://sofyan.site/portfolio';
+const CHESS_USERNAME = 'AchmdSofyan';
 
 // --- Helper Data & Icons ---
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -70,26 +72,6 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const ChessComIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <circle cx="12" cy="6" r="3" />
-    <path d="M8.5 11h7" />
-    <path d="M9.5 11 8 18h8l-1.5-7" />
-    <path d="M6 21h12a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1Z" />
-  </svg>
-);
-
 const cardData = {
   avatarSrc: profileImg,
   avatarFallback: 'AS',
@@ -114,12 +96,6 @@ const cardData = {
       label: 'LinkedIn',
       url: 'https://linkedin.com/in/achmad-sofyan-pratama',
       icon: <LinkedinIcon className="h-5 w-5" />,
-    },
-    {
-      id: 'chess',
-      label: 'Chess.com',
-      url: 'https://www.chess.com/member/AchmdSofyan',
-      icon: <ChessComIcon className="h-5 w-5" />,
     },
   ] as SocialLink[],
 };
@@ -166,6 +142,25 @@ export default function Dashboard({ onBack }: DashboardProps) {
         onAccentMutedForegroundColor="#475569"
         className="mt-6"
       />
+      <section
+        aria-label="Off the clock"
+        className="mt-8 flex w-full max-w-[350px] flex-col items-center gap-3"
+      >
+        <div className="flex w-full items-center gap-3 px-2">
+          <span className="h-px flex-1 bg-white/10" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+            off the clock
+          </span>
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
+        <ChessStatsPill
+          username={CHESS_USERNAME}
+          openInNewTab
+          accentColor="#81b64c"
+          onAccentForegroundColor="#0a1204"
+          onAccentMutedForegroundColor="#1b2e0c"
+        />
+      </section>
     </main>
   );
 }
